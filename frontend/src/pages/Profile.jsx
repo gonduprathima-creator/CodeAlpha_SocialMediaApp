@@ -27,7 +27,8 @@ export default function Profile() {
   if (loading) return <p className="text-center text-gray-400 mt-10 font-mono text-sm">loading profile…</p>;
   if (!data) return <p className="text-center text-gray-400 mt-10">User not found.</p>;
 
-  const { profile, posts } = data;
+  const { profile, posts: rawPosts } = data;
+  const posts = Array.isArray(rawPosts) ? rawPosts : [];
   const isMe = user && user.username === profile.username;
   const isFollowing = user && profile.followers.some((f) => f === user.id || f?._id === user.id);
 

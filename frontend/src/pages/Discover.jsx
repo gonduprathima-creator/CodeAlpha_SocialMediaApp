@@ -15,7 +15,8 @@ export default function Discover() {
     setLoading(true);
     api
       .get("/users", { params: q ? { q } : {} })
-      .then((res) => setUsers(res.data))
+      .then((res) => setUsers(Array.isArray(res.data) ? res.data : []))
+      .catch(() => setUsers([]))
       .finally(() => setLoading(false));
   };
 

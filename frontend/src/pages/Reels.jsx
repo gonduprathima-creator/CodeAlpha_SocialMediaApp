@@ -16,7 +16,8 @@ export default function Reels() {
   useEffect(() => {
     api
       .get("/posts", { params: { type: "reel" } })
-      .then((res) => setReels(res.data))
+      .then((res) => setReels(Array.isArray(res.data) ? res.data : []))
+      .catch(() => setReels([]))
       .finally(() => setLoading(false));
   }, []);
 

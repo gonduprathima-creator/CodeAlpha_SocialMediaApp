@@ -10,11 +10,13 @@ export default function Feed() {
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(true);
   const [posting, setPosting] = useState(false);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     api
       .get("/posts", { params: { type: "post" } })
-      .then((res) => setPosts(res.data))
+      .then((res) => setPosts(Array.isArray(res.data) ? res.data : []))
+      .catch((err) => setLoadError(err.response?.data?.message || "Couldn't reach the server"))
       .finally(() => setLoading(false));
   }, []);
 
@@ -79,6 +81,8 @@ export default function Feed() {
 
       {loading ? (
         <p className="text-gray-400 text-sm mt-6 font-mono">loading feed…</p>
+      ) : loadError ? (
+        <p className="text-sm mt-6" style={{ color: "var(--coral)" }}>{loadError}</p>
       ) : posts.length === 0 ? (
         <p className="text-gray-400 text-sm mt-6">No posts yet. Be the first to share something.</p>
       ) : (

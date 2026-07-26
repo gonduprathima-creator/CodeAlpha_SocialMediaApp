@@ -29,11 +29,12 @@ export default function Dashboard() {
     api
       .get(`/users/${user.username}`)
       .then((res) => setData(res.data))
+      .catch(() => setData(null))
       .finally(() => setLoading(false));
   }, [user]);
 
   if (loading) return <p className="text-center text-gray-400 mt-10 font-mono text-sm">loading dashboard…</p>;
-  if (!data) return null;
+  if (!data || !Array.isArray(data.posts)) return null;
 
   const { profile, posts } = data;
   const textPosts = posts.filter((p) => p.type !== "reel");
